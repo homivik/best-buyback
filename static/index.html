@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f6f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0e0d" media="(prefers-color-scheme: dark)">
+<title>Best Buyback</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* =========================================================
+     Mobile-first. Base rules are for phones (~360–430px);
+     @media (min-width: 640px) = large phone / small tablet,
+     @media (min-width: 960px) = desktop enhancements.
+     ========================================================= */
+  :root {
+    --bg: #f6f6f2; --surface: #ffffff; --surface-2: #f1f1ec; --surface-3: #e9e9e2;
+    --ink: #121412; --ink-2: #3b3f3b; --muted: #6d716c; --line: #e4e4dc;
+    --accent: #12b76a; --accent-2: #0a8f6a; --accent-ink: #04140d; --accent-soft: #dcf7e9; --accent-line: #a6e9c8;
+    --violet: #7c5cff; --violet-soft: #ece7ff; --sun: #ffb020; --sun-soft: #fff3d6;
+    --bad: #d92d20; --bad-soft: #fde8e7; --warn: #b54708; --warn-soft: #fef0c7;
+    --screen-a: #c9f5df; --screen-b: #e7e0ff;
+    --glass: rgba(255,255,255,.78); --shadow: 0 1px 2px rgba(16,24,16,.04), 0 12px 40px -12px rgba(16,24,16,.12);
+    --shadow-lg: 0 30px 80px -24px rgba(16,40,28,.28);
+    --r: 22px; --r-sm: 12px;
+    --nav-h: 56px; --dock-h: 76px;
+    --safe-b: env(safe-area-inset-bottom, 0px);
+    font-family: "Plus Jakarta Sans", Inter, ui-sans-serif, -apple-system, "Segoe UI", sans-serif;
+    font-feature-settings: "tnum" 1; color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0c0e0d; --surface: #151816; --surface-2: #1c201e; --surface-3: #262b28;
+      --ink: #f1f3f0; --ink-2: #c9cdc8; --muted: #8f958f; --line: #262b28;
+      --accent: #32d583; --accent-2: #12b76a; --accent-ink: #03110a; --accent-soft: #0f2a1d; --accent-line: #1f5a3d;
+      --violet: #9b85ff; --violet-soft: #221c3d; --sun: #fdb022; --sun-soft: #2e2410;
+      --bad: #f97066; --bad-soft: #3a1714; --warn: #fdb022; --warn-soft: #2e2410;
+      --screen-a: #0f3a26; --screen-b: #241c4a;
+      --glass: rgba(21,24,22,.8); --shadow: 0 12px 40px -16px rgba(0,0,0,.6); --shadow-lg: 0 30px 80px -24px rgba(0,0,0,.7);
+      color-scheme: dark;
+    }
+    svg [fill="url(#gPhone)"] { stroke: rgba(255,255,255,.22); stroke-width: 1.5; }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+         padding-bottom: calc(var(--dock-h) + var(--safe-b) + 12px); }
+  body.no-dock { padding-bottom: calc(24px + var(--safe-b)); }
+  body::before { content: ""; position: fixed; inset: -10vh -20vw auto; height: 70vh; z-index: -1; pointer-events: none;
+    background: radial-gradient(60vw 26vh at 15% 18%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%),
+                radial-gradient(56vw 24vh at 90% 6%, color-mix(in srgb, var(--violet) 18%, transparent), transparent 70%); filter: blur(8px); }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  a { color: var(--accent-2); text-underline-offset: 3px; }
+  .hidden { display: none !important; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+  @media (max-width: 959px) { .desk { display: none !important; } }
+
+  /* ---------- nav */
+  nav { position: sticky; top: 0; z-index: 30; padding-top: env(safe-area-inset-top);
+        backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px);
+        background: color-mix(in srgb, var(--bg) 78%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent); }
+  nav .wrap { display: flex; align-items: center; gap: 10px; height: var(--nav-h); }
+  .brand { white-space: nowrap; display: flex; align-items: center; gap: 9px; font-weight: 800; letter-spacing: -0.02em; font-size: 17px; cursor: pointer; min-height: 44px; }
+  .brand-mark { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; color: #fff;
+                background: linear-gradient(135deg, var(--accent), var(--accent-2) 60%, var(--violet)); box-shadow: 0 6px 16px -6px var(--accent); }
+  .loc { display: none; align-items: center; gap: 5px; font-size: 13px; font-weight: 600; color: var(--ink-2); padding: 6px 11px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); }
+  .nav-steps { margin-left: auto; display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); }
+  .nav-steps span { font-size: 13px; font-weight: 600; padding: 5px 8px; border-radius: 999px; color: var(--muted); display: flex; align-items: center; gap: 6px; transition: all .25s; }
+  .nav-steps span i { display: none; font-style: normal; }
+  .nav-steps span b { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; background: var(--surface-3); }
+  .nav-steps span.on { background: var(--ink); color: var(--bg); padding-right: 12px; }
+  .nav-steps span.on i { display: inline; }
+  .nav-steps span.on b { background: var(--accent); color: var(--accent-ink); }
+  .nav-steps span.done b { background: var(--accent-soft); color: var(--accent-2); }
+  @media (max-width: 379px) { .nav-steps span.on i { display: none; } .nav-steps span.on { padding-right: 8px; } .brand { font-size: 16px; }
+    .stat { padding: 10px; } .stat .v { font-size: 14px; } .dock .btn { font-size: 15px; padding: 0 14px; }
+    .win svg.trophy { width: 92px; } .win .eyebrow, .win .who { padding-right: 64px; } }
+
+  /* ---------- shared */
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); }
+  .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .pill { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; padding: 5px 12px 5px 5px; border-radius: 999px; background: var(--glass); border: 1px solid var(--line); }
+  .pill .dot { width: 22px; height: 22px; border-radius: 50%; background: var(--accent-soft); color: var(--accent-2); display: grid; place-items: center; }
+  .btn { border: none; border-radius: 16px; min-height: 52px; padding: 0 20px; font-weight: 700; cursor: pointer; font-size: 16px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none; transition: transform .12s, box-shadow .2s, background .2s; text-align: center; }
+  .btn:active { transform: scale(.97); }
+  .btn.primary { background: var(--ink); color: var(--bg); box-shadow: 0 10px 24px -12px rgba(0,0,0,.5); }
+  .btn.accent { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; box-shadow: 0 12px 28px -12px var(--accent); }
+  @media (prefers-color-scheme: dark) { .btn.accent { color: var(--accent-ink); } }
+  .btn.ghost { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
+  .btn.text { background: none; padding: 0 10px; color: var(--muted); font-weight: 600; box-shadow: none; }
+  .btn.icon { width: 52px; padding: 0; flex: none; }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .btn .arrow { transition: transform .2s; }
+  textarea:focus-visible, input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible, .chip:has(input:focus-visible) { outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: 2px; }
+  section.view { animation: rise .45s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+  @media (hover: hover) {
+    .btn.primary:hover { box-shadow: 0 14px 30px -12px rgba(0,0,0,.55); }
+    .btn:hover .arrow { transform: translateX(3px); }
+    .btn.text:hover { color: var(--ink); }
+    .example:hover { border-color: var(--accent-line); background: var(--accent-soft); color: var(--ink); }
+    .seg button:hover, .chip:hover, .input:hover { border-color: var(--muted); }
+    .mic:hover { transform: translateY(-1px); }
+  }
+
+  /* ---------- bottom action dock (thumb zone) */
+  .dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; gap: 10px; align-items: center;
+          padding: 12px max(16px, env(safe-area-inset-right)) calc(12px + var(--safe-b)) max(16px, env(safe-area-inset-left));
+          background: color-mix(in srgb, var(--bg) 84%, transparent); backdrop-filter: saturate(1.4) blur(16px); -webkit-backdrop-filter: saturate(1.4) blur(16px);
+          border-top: 1px solid var(--line); animation: dockin .35s cubic-bezier(.2,.8,.2,1) both; }
+  .dock .btn.grow { flex: 1; min-width: 0; }
+  .dock .btn.grow span.lbl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  @keyframes dockin { from { transform: translateY(100%); } to { transform: none; } }
+
+  /* ---------- landing */
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 20px 0 8px; }
+  h1 { font-size: clamp(32px, 9vw, 60px); line-height: 1.04; letter-spacing: -0.045em; margin: 14px 0 10px; font-weight: 800; }
+  h1 em { font-style: normal; background: linear-gradient(100deg, var(--accent-2), var(--accent) 40%, var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lede { font-size: 16px; color: var(--ink-2); margin: 0 0 18px; max-width: 36ch; }
+  .composer { padding: 8px; border-radius: 22px; }
+  .composer-inner { position: relative; border-radius: 16px; background: var(--surface-2); border: 1px solid var(--line); transition: border-color .2s, box-shadow .2s; }
+  .composer-inner:focus-within { border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent); }
+  textarea { display: block; width: 100%; min-height: 120px; border: none; background: transparent; padding: 14px 74px 6px 14px; resize: none; font-size: 16px; outline: none; }
+  textarea:focus-visible { outline: none; }
+  .composer-bar { display: flex; align-items: center; gap: 8px; padding: 6px 8px 8px 14px; min-height: 40px; }
+  .hint { color: var(--muted); font-size: 13px; }
+  .mic { position: absolute; right: 10px; top: 10px; width: 56px; height: 56px; border-radius: 18px; border: none; cursor: pointer; display: grid; place-items: center; color: #fff;
+         background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 10px 22px -10px var(--accent); transition: transform .15s; }
+  .mic:active { transform: scale(.95); }
+  .mic:disabled { opacity: .35; cursor: default; }
+  .mic .wave { display: none; gap: 3px; align-items: center; height: 18px; }
+  .mic .wave i { width: 3px; border-radius: 2px; background: currentColor; animation: wave 1s ease-in-out infinite; }
+  .mic .wave i:nth-child(2) { animation-delay: .15s } .mic .wave i:nth-child(3) { animation-delay: .3s } .mic .wave i:nth-child(4) { animation-delay: .45s }
+  @keyframes wave { 0%,100% { height: 4px } 50% { height: 18px } }
+  .mic.on { background: linear-gradient(135deg, #f04438, #c4320a); box-shadow: 0 0 0 6px rgba(240,68,56,.18); }
+  .mic.on .wave { display: flex; } .mic.on .glyph { display: none; }
+  /* examples: one swipeable row on phones */
+  .examples { display: flex; gap: 8px; margin: 12px -16px 0; padding: 2px 16px 6px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 16px; scrollbar-width: none; }
+  .examples::-webkit-scrollbar { display: none; }
+  .example { flex: none; scroll-snap-align: start; border: 1px solid var(--line); background: var(--glass); border-radius: 999px; min-height: 40px; padding: 0 14px 0 10px; font-size: 14px; font-weight: 600; color: var(--ink-2); cursor: pointer; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+  .example span { font-size: 15px; }
+  .trust { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 14px; color: var(--muted); font-size: 12px; font-weight: 600; }
+  .trust span { display: inline-flex; align-items: center; gap: 6px; }
+  .trust svg { color: var(--accent-2); }
+  .hero-art { position: relative; width: 100%; max-width: 300px; aspect-ratio: 1 / 1; justify-self: center; margin-top: 8px; }
+  .hero-art svg { width: 100%; height: 100%; overflow: visible; }
+  .float { animation: float 6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .float.d2 { animation-delay: -2s } .float.d3 { animation-delay: -4s }
+  @keyframes float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-8px) } }
+  .spin-slow { animation: spinslow 14s linear infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes spinslow { to { transform: rotate(360deg) } }
+
+  .marquee { margin: 8px -16px 0; padding: 16px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .marquee-track { display: flex; gap: 10px; width: max-content; animation: slide 36s linear infinite; }
+  @keyframes slide { to { transform: translateX(-50%) } }
+  .site-chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-weight: 700; font-size: 13px; white-space: nowrap; }
+  .avatar { width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; font-weight: 800; font-size: 11px; color: #fff; flex: none; letter-spacing: -0.02em; }
+  .avatar.lg { width: 40px; height: 40px; border-radius: 13px; font-size: 14px; }
+
+  .how { padding: 36px 0 24px; }
+  .how h2 { font-size: clamp(24px, 6.4vw, 36px); letter-spacing: -0.035em; margin: 6px 0 18px; line-height: 1.12; }
+  /* swipeable cards on phones */
+  .how-grid { display: grid; grid-auto-flow: column; grid-auto-columns: 82%; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; margin: 0 -16px; padding: 4px 16px 10px; scrollbar-width: none; }
+  .how-grid::-webkit-scrollbar { display: none; }
+  .how-card { padding: 16px; overflow: hidden; position: relative; scroll-snap-align: start; }
+  .how-card .art { height: 116px; margin: -4px -4px 12px; border-radius: 14px; display: grid; place-items: center; }
+  .how-card h3 { margin: 0 0 4px; font-size: 17px; letter-spacing: -0.02em; }
+  .how-card p { margin: 0; color: var(--muted); font-size: 14px; }
+  .how-card .n { position: absolute; top: 14px; right: 16px; font-weight: 800; color: var(--surface-3); font-size: 30px; letter-spacing: -0.05em; }
+
+  /* ---------- details */
+  .page-head { padding: 18px 0 12px; }
+  .page-head h2 { font-size: clamp(26px, 7vw, 40px); letter-spacing: -0.04em; margin: 4px 0 0; line-height: 1.08; }
+  .page-head p { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+  .details { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: start; padding-bottom: 16px; }
+  .form { padding: 0 16px; }
+  .group { padding: 18px 0; border-top: 1px solid var(--line); }
+  .group:first-child { border-top: none; }
+  .group-title { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; margin-bottom: 12px; }
+  .group-title .ic { width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; background: var(--surface-2); color: var(--ink-2); flex: none; }
+  .group-title small { font-weight: 500; color: var(--muted); font-size: 13px; }
+  .row2 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .field-lbl { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 6px; letter-spacing: .02em; }
+  /* 16px stops iOS Safari zooming into fields */
+  .input, select.input { width: 100%; min-height: 50px; border: 1px solid var(--line); background: var(--surface-2); border-radius: 14px; padding: 0 14px; font-size: 16px; font-weight: 600; appearance: none; -webkit-appearance: none; transition: border-color .2s, background .2s; }
+  select.input { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; }
+  .input:focus { background: var(--surface); }
+  .seg { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .seg button { border: 1.5px solid var(--line); background: var(--surface); border-radius: 14px; min-height: 48px; padding: 8px 12px; cursor: pointer; font-size: 14px; font-weight: 600; text-align: left; transition: background .15s, border-color .15s, color .15s; }
+  .seg button small { display: block; color: var(--muted); font-size: 12px; font-weight: 500; margin-top: 1px; }
+  .seg button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--bg); }
+  .seg button[aria-pressed="true"] small { color: color-mix(in srgb, var(--bg) 70%, transparent); }
+  .seg.cards button { padding: 12px; display: flex; flex-direction: column; gap: 6px; }
+  .seg.cards svg { width: 100%; height: 30px; }
+  /* storage: one swipeable row */
+  .seg.scroll { display: flex; overflow-x: auto; margin: 0 -16px; padding: 2px 16px 4px; scrollbar-width: none; }
+  .seg.scroll::-webkit-scrollbar { display: none; }
+  .seg.scroll button { flex: none; text-align: center; min-width: 76px; }
+  .seg.scroll .input { flex: none; width: 96px; min-height: 48px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { display: inline-flex; align-items: center; gap: 8px; border: 1.5px solid var(--line); border-radius: 14px; min-height: 46px; padding: 0 14px 0 10px; font-size: 14px; font-weight: 600; cursor: pointer; user-select: none; background: var(--surface); transition: background .15s, border-color .15s; }
+  .chip input { position: absolute; opacity: 0; pointer-events: none; }
+  .chip .box { width: 22px; height: 22px; border-radius: 7px; border: 1.5px solid var(--line); display: grid; place-items: center; color: transparent; transition: all .15s; background: var(--surface-2); font-size: 13px; }
+  .chip:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+  .chip:has(input:checked) .box { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .chip.bad:has(input:checked) { border-color: var(--bad); background: var(--bad-soft); color: var(--bad); }
+  .chip.bad:has(input:checked) .box { background: var(--bad); border-color: var(--bad); }
+  details.faults summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; min-height: 44px; }
+  details.faults summary::-webkit-details-marker { display: none; }
+  details.faults summary .chev { margin-left: auto; transition: transform .2s; color: var(--muted); }
+  details.faults[open] summary .chev { transform: rotate(180deg); }
+  details.faults .chips { margin-top: 12px; }
+  .count { font-size: 12px; padding: 2px 9px; border-radius: 999px; background: var(--bad-soft); color: var(--bad); font-weight: 700; }
+  .form-foot { display: flex; gap: 10px; align-items: center; padding: 18px 0 22px; border-top: 1px solid var(--line); }
+
+  /* live preview: compact sticky strip under the nav on phones */
+  .preview { order: -1; position: sticky; top: calc(var(--nav-h) + env(safe-area-inset-top) + 8px); z-index: 10; padding: 10px 14px 10px 10px; overflow: hidden;
+             display: grid; grid-template-columns: 76px 1fr; gap: 12px; align-items: center; background: var(--glass); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+  .preview::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 96px; background: linear-gradient(160deg, var(--accent-soft), var(--violet-soft)); z-index: 0; }
+  .preview > * { position: relative; min-width: 0; }
+  .preview .phone-wrap { display: grid; place-items: center; height: 104px; }
+  .preview svg.phone { height: 104px; width: auto; max-width: 100%; overflow: visible; filter: drop-shadow(0 10px 14px rgba(0,0,0,.2)); }
+  .grade-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .grade-badge { font-size: 13px; font-weight: 800; padding: 4px 11px; border-radius: 999px; background: var(--ink); color: var(--bg); white-space: nowrap; }
+  .meter { display: flex; gap: 4px; margin-top: 8px; }
+  .meter i { flex: 1; height: 6px; border-radius: 999px; background: var(--surface-3); transition: background .3s; }
+  .meter i.on { background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+  .mini { margin-top: 8px; font-size: 13px; line-height: 1.35; color: var(--ink-2); font-weight: 600; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .summary { display: none; margin: 16px 0 0; padding: 0; list-style: none; font-size: 13px; color: var(--ink-2); gap: 8px; }
+  .summary li { display: flex; justify-content: space-between; gap: 10px; }
+  .summary li span:first-child { color: var(--muted); }
+  .summary li span:last-child { font-weight: 700; text-align: right; }
+
+  /* phone illustration states */
+  svg.phone .layer { opacity: 0; transition: opacity .35s; }
+  svg.phone[data-body="minor"] .b-minor, svg.phone[data-body="visible"] .b-minor, svg.phone[data-body="visible"] .b-visible,
+  svg.phone[data-body="heavy"] .b-minor, svg.phone[data-body="heavy"] .b-visible, svg.phone[data-body="heavy"] .b-heavy,
+  svg.phone[data-screen="minor_scratches"] .s-minor, svg.phone[data-screen="heavy_scratches"] .s-minor, svg.phone[data-screen="heavy_scratches"] .s-heavy,
+  svg.phone[data-screen="cracked"] .s-crack, svg.phone[data-screen="spots_lines"] .s-lines, svg.phone[data-screen="not_working"] .s-dead,
+  svg.phone[data-off="1"] .s-dead, svg.phone[data-faults="1"] .f-badge { opacity: 1; }
+  svg.phone .acc { opacity: .18; transition: opacity .3s; }
+  svg.phone[data-box="1"] .acc.a-box, svg.phone[data-bill="1"] .acc.a-bill, svg.phone[data-charger="1"] .acc.a-charger { opacity: 1; }
+  svg.phone[data-off="1"] .lock, svg.phone[data-screen="not_working"] .lock { opacity: 0; }
+
+  /* ---------- loading */
+  .loading-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding-top: 16px; padding-bottom: 16px; }
+  .scan-card { padding: 16px; display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: center; overflow: hidden; position: relative; }
+  .scan-card::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 15% 50%, var(--accent-soft), transparent 60%); }
+  .scan-card > * { position: relative; min-width: 0; }
+  .scan-card > svg { width: 96px; height: 96px; grid-row: 1 / 3; }
+  .scan-card h2 { grid-column: 2; align-self: end; }
+  .scan-card p { grid-column: 2; align-self: start; }
+  .scan-card .big-timer { grid-column: 1 / -1; margin-top: 0; }
+  .scan-line { animation: scan 2.2s ease-in-out infinite; }
+  @keyframes scan { 0%,100% { transform: translateY(0) } 50% { transform: translateY(120px) } }
+  .scan-card h2 { font-size: 19px; letter-spacing: -0.03em; margin: 0 0 2px; }
+  .scan-card p { color: var(--muted); margin: 0; font-size: 13px; }
+  .big-timer { font-size: 12px; font-weight: 700; color: var(--muted); margin-top: 8px; display: inline-flex; gap: 6px; align-items: center; }
+  .progress { grid-column: 1 / -1; height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+  .progress i { display: block; height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--violet)); transition: width .5s cubic-bezier(.2,.8,.2,1); }
+  .site-list { padding: 6px; }
+  .site-row { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 14px; min-height: 56px; transition: background .3s; }
+  .site-row + .site-row { margin-top: 2px; }
+  .site-row .nm { font-weight: 700; flex: 1; min-width: 0; font-size: 15px; }
+  .site-row .nm small { display: block; font-weight: 500; color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .site-row .st { font-weight: 800; font-size: 16px; white-space: nowrap; }
+  .site-row.done-ok { background: var(--accent-soft); animation: pop .4s ease both; }
+  .site-row.done-fail .st { color: var(--muted); font-weight: 600; font-size: 13px; }
+  @keyframes pop { 0% { transform: scale(.98) } 60% { transform: scale(1.01) } 100% { transform: none } }
+  .skeleton { display: block; width: 64px; height: 14px; border-radius: 6px; background: linear-gradient(90deg, var(--surface-2), var(--surface-3), var(--surface-2)); background-size: 200% 100%; animation: shimmer 1.2s linear infinite; }
+  @keyframes shimmer { to { background-position: -200% 0 } }
+
+  /* ---------- results */
+  .results { padding-top: 16px; padding-bottom: 8px; }
+  .win { position: relative; overflow: hidden; border-radius: 24px; padding: 20px; color: #fff; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px;
+         background: radial-gradient(120% 140% at 100% 0%, #7c5cff 0%, transparent 45%), linear-gradient(135deg, #0a8f6a, #12b76a 55%, #32d583); box-shadow: var(--shadow-lg); }
+  .win .eyebrow { color: rgba(255,255,255,.82); }
+  .win .who { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+  .win .who .avatar { box-shadow: 0 0 0 3px rgba(255,255,255,.35); }
+  .win .amount { font-size: clamp(44px, 13vw, 76px); font-weight: 800; letter-spacing: -0.05em; line-height: 1; margin: 12px 0 8px; }
+  .win .amount small { display: block; font-size: 14px; font-weight: 600; letter-spacing: 0; opacity: .85; margin-top: 6px; }
+  .win p { margin: 0; opacity: .92; font-size: 14px; }
+  .win .actions { display: none; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+  .win .btn.primary { background: #fff; color: #063d2c; }
+  .win .btn.ghost { background: rgba(255,255,255,.14); color: #fff; border-color: rgba(255,255,255,.3); }
+  .win svg.trophy { position: absolute; right: -18px; top: -10px; width: 120px; height: auto; opacity: .95; pointer-events: none; }
+  .win .text-col { position: relative; z-index: 1; }
+  .win .eyebrow, .win .who { padding-right: 84px; }
+  .win.empty { background: var(--surface); color: var(--ink); border: 1px solid var(--line); box-shadow: var(--shadow); }
+  .win.empty p { color: var(--muted); }
+  .win.empty .actions { display: flex; }
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 12px 0 0; }
+  .stat { padding: 12px; border-radius: 16px; }
+  .stat .k { font-size: 10px; font-weight: 700; color: var(--muted); letter-spacing: .05em; text-transform: uppercase; }
+  .stat .v { font-size: 17px; font-weight: 800; letter-spacing: -0.03em; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .stat .v small { font-size: 11px; color: var(--muted); font-weight: 600; letter-spacing: 0; }
+  .list-head { display: flex; justify-content: space-between; align-items: center; margin: 24px 2px 10px; gap: 8px; flex-wrap: wrap; }
+  .list-head h3 { margin: 0; font-size: 19px; letter-spacing: -0.03em; }
+  .legend { display: flex; gap: 10px; font-size: 11px; color: var(--muted); font-weight: 600; flex-wrap: wrap; }
+  .tag { font-size: 10px; font-weight: 800; letter-spacing: .04em; padding: 3px 7px; border-radius: 6px; white-space: nowrap; }
+  .tag.exact { background: var(--accent-soft); color: var(--accent-2); }
+  .tag.est { background: var(--sun-soft); color: var(--warn); }
+  .tag.best { background: var(--ink); color: var(--bg); }
+  .offer { border: 1px solid var(--line); background: var(--surface); border-radius: 18px; margin-bottom: 8px; overflow: hidden; animation: rise .45s cubic-bezier(.2,.8,.2,1) both; }
+  .offer[open] { box-shadow: var(--shadow); }
+  .offer > summary { list-style: none; cursor: pointer; padding: 12px; display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 64px; }
+  .offer > summary::-webkit-details-marker { display: none; }
+  .offer .rk, .offer .chev { display: none; }
+  .offer .name { font-weight: 800; font-size: 15px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; letter-spacing: -0.01em; }
+  .offer .track { display: block; height: 6px; background: var(--surface-2); border-radius: 999px; margin-top: 8px; overflow: hidden; }
+  .offer .track i { display: block; height: 100%; border-radius: 999px; background: var(--surface-3); width: 0; transition: width 1s cubic-bezier(.2,.8,.2,1); }
+  .offer.top .track i { background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+  .offer .amt { text-align: right; font-weight: 800; font-size: 18px; letter-spacing: -0.02em; white-space: nowrap; }
+  .offer .amt small { display: block; font-weight: 600; font-size: 11px; color: var(--muted); letter-spacing: 0; }
+  .offer .body { padding: 0 12px 14px; font-size: 14px; color: var(--ink-2); }
+  .offer .body ul { margin: 10px 0 12px; padding-left: 18px; color: var(--muted); }
+  .offer .body li { margin: 4px 0; }
+  .offer .body .btn { width: 100%; min-height: 46px; font-size: 15px; }
+  .math { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; background: var(--surface-2); border-radius: 14px; padding: 10px 12px; font-size: 12px; }
+  .math .step { padding: 3px 9px; border-radius: 8px; background: var(--surface); font-weight: 700; border: 1px solid var(--line); white-space: nowrap; }
+  .math .step.final { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .math .op { color: var(--muted); font-weight: 600; }
+  .failed { margin-top: 14px; padding: 14px; }
+  .failed summary { cursor: pointer; font-weight: 700; font-size: 14px; display: flex; align-items: center; gap: 10px; list-style: none; min-height: 32px; }
+  .failed summary::-webkit-details-marker { display: none; }
+  .failed ul { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  .failed li { display: flex; gap: 10px; align-items: center; font-size: 13px; color: var(--muted); }
+  .failed li b { color: var(--ink); }
+  .foot { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: start; margin-top: 20px; padding: 16px; font-size: 13px; color: var(--muted); }
+  .foot svg { width: 44px; height: 44px; }
+  .foot b { color: var(--ink); display: block; margin-bottom: 4px; font-size: 14px; }
+  .err { color: var(--bad); font-weight: 600; margin-top: 14px; }
+
+  /* =========================================================
+     ≥ 640px: large phones in landscape, small tablets
+     ========================================================= */
+  @media (min-width: 640px) {
+    .wrap { padding-left: 24px; padding-right: 24px; }
+    .loc { display: inline-flex; }
+    .nav-steps span i { display: inline; }
+    .nav-steps span { padding: 5px 12px 5px 6px; }
+    .row2 { grid-template-columns: 1fr 1.5fr; }
+    .seg { display: flex; flex-wrap: wrap; }
+    .seg.cards { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .how-grid { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); grid-auto-columns: auto; overflow: visible; margin: 0; padding: 0; }
+    .examples { flex-wrap: wrap; overflow: visible; margin: 12px 0 0; padding: 0; }
+    .seg.scroll { flex-wrap: wrap; margin: 0; padding: 0; overflow: visible; }
+    .marquee { margin: 8px 0 0; }
+    .offer > summary { grid-template-columns: 24px 40px minmax(0, 1fr) auto 18px; padding: 14px 16px; }
+    .offer .rk, .offer .chev { display: block; }
+    .offer .rk { font-weight: 800; color: var(--muted); font-size: 15px; text-align: center; }
+    .offer.top .rk { color: var(--accent-2); }
+    .offer .chev { color: var(--muted); transition: transform .2s; }
+    .offer[open] .chev { transform: rotate(180deg); }
+    .offer .body { padding: 0 16px 16px 92px; }
+    .offer .body .btn { width: auto; }
+    .stat { padding: 16px 18px; }
+    .stat .k { font-size: 12px; } .stat .v { font-size: 22px; }
+  }
+
+  /* =========================================================
+     ≥ 960px: desktop. Docks give way to inline buttons.
+     ========================================================= */
+  @media (min-width: 960px) {
+    :root { --nav-h: 64px; }
+    body, body.no-dock { padding-bottom: 0; }
+    .dock { display: none !important; }
+    .hero { grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; padding: 56px 0 32px; }
+    .hero-art { max-width: 520px; margin: 0; }
+    .lede { font-size: 18px; margin-bottom: 28px; }
+    .composer { padding: 10px; }
+    .how { padding: 56px 0 72px; }
+    .how-card { padding: 22px; }
+    .how-card .art { height: 130px; }
+    .page-head { padding: 40px 0 22px; }
+    .details { grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; padding-bottom: 80px; }
+    .form { padding: 4px 24px; }
+    .preview { top: 84px; display: block; padding: 22px; background: var(--surface); order: 0; }
+    .preview::before { inset: 0 0 45% 0; width: auto; }
+    .preview .phone-wrap { height: 300px; }
+    .preview svg.phone { height: 300px; filter: drop-shadow(0 24px 30px rgba(0,0,0,.22)); }
+    .grade-row { margin-top: 16px; }
+    .mini { display: none; }
+    .summary { display: grid; }
+    .loading-wrap { grid-template-columns: 360px 1fr; gap: 20px; padding-top: 40px; padding-bottom: 80px; align-items: start; }
+    .scan-card { display: block; padding: 28px; text-align: center; }
+    .scan-card::before { background: radial-gradient(circle at 50% 30%, var(--accent-soft), transparent 70%); }
+    .scan-card > svg { width: 220px; height: 220px; }
+    .scan-card h2 { font-size: 24px; margin: 8px 0 4px; }
+    .progress { margin-top: 18px; }
+    .big-timer { margin-top: 16px; padding: 6px 12px; border-radius: 999px; background: var(--surface-2); }
+    .results { padding-top: 32px; padding-bottom: 80px; }
+    .win { grid-template-columns: 1fr 260px; padding: 32px; border-radius: 28px; align-items: center; }
+    .win .amount small { display: inline; margin: 0 0 0 6px; font-size: 16px; }
+    .win p { font-size: 15px; max-width: 56ch; }
+    .win .actions { display: flex; }
+    .win svg.trophy { position: static; width: 100%; }
+    .win .eyebrow, .win .who { padding-right: 0; }
+    .stats { gap: 12px; margin-top: 16px; }
+    .foot { grid-template-columns: 56px 1fr; gap: 16px; padding: 20px; font-size: 14px; }
+    .foot svg { width: 56px; height: 56px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- reusable illustration pieces -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gScreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--screen-a)"/><stop offset="1" stop-color="var(--screen-b)"/></linearGradient>
+    <linearGradient id="gGreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#32d583"/><stop offset="1" stop-color="#0a8f6a"/></linearGradient>
+    <linearGradient id="gViolet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b3a1ff"/><stop offset="1" stop-color="#7c5cff"/></linearGradient>
+    <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd166"/><stop offset="1" stop-color="#f79009"/></linearGradient>
+    <linearGradient id="gPhone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b2f2c"/><stop offset="1" stop-color="#121412"/></linearGradient>
+    <symbol id="coin" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="url(#gGold)"/><circle cx="20" cy="20" r="14" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><text x="20" y="26.5" text-anchor="middle" font-size="18" font-weight="800" fill="#7a3e00" font-family="Plus Jakarta Sans, sans-serif">₹</text></symbol>
+    <symbol id="spark" viewBox="0 0 20 20"><path d="M10 0c1 6 4 9 10 10-6 1-9 4-10 10-1-6-4-9-10-10 6-1 9-4 10-10z"/></symbol>
+  </defs>
+</svg>
+
+<nav>
+  <div class="wrap">
+    <div class="brand" id="home" title="Start over">
+      <div class="brand-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></div>
+      Best Buyback
+    </div>
+    <span class="loc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Bengaluru</span>
+    <div class="nav-steps" aria-label="Progress">
+      <span id="s1" class="on"><b>1</b><i>Describe</i></span><span id="s2"><b>2</b><i>Details</i></span><span id="s3"><b>3</b><i>Offers</i></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= 1 · landing / describe ================= -->
+<section class="view" id="describeView">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <span class="pill"><span class="dot"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><span id="siteCount">9</span> buyback sites · one search</span></span>
+        <h1>Sell your old phone for <em>what it's really worth.</em></h1>
+        <p class="lede">Describe it in your own words. I'll check Cashify and its rivals side by side and show who pays the most.</p>
+
+        <div class="card composer">
+          <div class="composer-inner">
+            <textarea id="text" aria-label="Describe your phone" placeholder="e.g. iPhone 13, 128 GB, about a year old, light scratches on the back, battery 86%, I have the box and bill"></textarea>
+            <button class="mic" id="mic" title="Speak" aria-label="Start voice input">
+              <svg class="glyph" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg>
+              <span class="wave"><i></i><i></i><i></i><i></i></span>
+            </button>
+            <div class="composer-bar">
+              <span class="hint" id="micHint">Tap the mic and talk, or type</span>
+              <span style="flex:1"></span>
+              <button class="btn text desk" id="manualBtn">Fill in a form</button>
+              <button class="btn primary desk" id="parseBtn">Check prices <span class="arrow">→</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="examples">
+          <button class="example" data-ex="iPhone 13 128GB, about a year old, light scratches on the back, battery 86%, box and bill"><span>📱</span>iPhone 13 · 1 yr</button>
+          <button class="example" data-ex="Samsung Galaxy S23 256GB, 8 months old, minor scratches, no box"><span>✨</span>Galaxy S23 · 8 mo</button>
+          <button class="example" data-ex="OnePlus 11R 256GB, 2 years old, visible scratches, back camera blurry, have charger"><span>🔧</span>OnePlus 11R · camera issue</button>
+        </div>
+        <div class="trust">
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>No login, no phone number</span>
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>About 30 seconds</span>
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12h18M12 3v18"/></svg>Nothing gets submitted</span>
+        </div>
+      </div>
+
+      <!-- hero illustration -->
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 520 520">
+          <circle cx="260" cy="270" r="200" fill="var(--surface)" stroke="var(--line)"/>
+          <circle cx="260" cy="270" r="150" fill="none" stroke="var(--line)" stroke-dasharray="4 8" class="spin-slow"/>
+          <!-- phone -->
+          <g transform="rotate(-8 260 270)">
+            <rect x="178" y="110" width="164" height="320" rx="34" fill="url(#gPhone)"/>
+            <rect x="189" y="121" width="142" height="298" rx="26" fill="url(#gScreen)"/>
+            <rect x="236" y="132" width="48" height="14" rx="7" fill="#121412"/>
+            <text x="260" y="190" text-anchor="middle" font-size="34" font-weight="800" fill="#121412" font-family="Plus Jakarta Sans, sans-serif" opacity=".85">9:41</text>
+            <!-- mini bar chart on screen -->
+            <g transform="translate(206 238)">
+              <rect x="0" y="0" width="108" height="150" rx="16" fill="#fff" opacity=".7"/>
+              <rect x="14" y="96" width="14" height="38" rx="5" fill="#d0d5d0"/>
+              <rect x="34" y="78" width="14" height="56" rx="5" fill="#d0d5d0"/>
+              <rect x="54" y="62" width="14" height="72" rx="5" fill="#d0d5d0"/>
+              <rect x="74" y="34" width="14" height="100" rx="5" fill="url(#gGreen)"/>
+              <circle cx="81" cy="20" r="7" fill="#12b76a"/><path d="m78 20 2 2 4-4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+            </g>
+          </g>
+          <!-- floating offer card -->
+          <g class="float">
+            <rect x="330" y="150" width="168" height="72" rx="18" fill="var(--surface)" stroke="var(--line)"/>
+            <rect x="344" y="164" width="44" height="44" rx="13" fill="url(#gGreen)"/>
+            <text x="366" y="192" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" font-family="Plus Jakarta Sans, sans-serif">#1</text>
+            <rect x="398" y="170" width="70" height="8" rx="4" fill="var(--surface-3)"/>
+            <text x="398" y="204" font-size="20" font-weight="800" fill="var(--ink)" font-family="Plus Jakarta Sans, sans-serif">₹26,450</text>
+          </g>
+          <g class="float d2">
+            <rect x="20" y="300" width="150" height="62" rx="16" fill="var(--surface)" stroke="var(--line)"/>
+            <rect x="34" y="314" width="34" height="34" rx="11" fill="url(#gViolet)"/>
+            <path d="m43 331 5 5 9-10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="78" y="318" width="74" height="8" rx="4" fill="var(--surface-3)"/>
+            <rect x="78" y="334" width="50" height="8" rx="4" fill="var(--accent-line)"/>
+          </g>
+          <!-- coins -->
+          <g class="float d3"><use href="#coin" x="352" y="352" width="64" height="64"/><use href="#coin" x="396" y="392" width="44" height="44"/></g>
+          <use href="#coin" x="70" y="150" width="40" height="40" class="float d2"/>
+          <!-- sparkles -->
+          <use href="#spark" x="120" y="96" width="22" height="22" fill="var(--violet)" class="float"/>
+          <use href="#spark" x="440" y="290" width="16" height="16" fill="var(--accent)" class="float d3"/>
+          <use href="#spark" x="96" y="420" width="14" height="14" fill="var(--sun)" class="float d2"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="marquee" aria-label="Sites compared"><div class="marquee-track" id="marquee"></div></div>
+
+    <div class="how" id="how">
+      <span class="eyebrow">How it works</span>
+      <h2>Three steps from drawer to best price.</h2>
+      <div class="how-grid">
+        <div class="card how-card"><span class="n">01</span>
+          <div class="art" style="background:var(--accent-soft)">
+            <svg width="150" height="100" viewBox="0 0 150 100" aria-hidden="true">
+              <rect x="20" y="22" width="96" height="46" rx="18" fill="var(--surface)"/><path d="M40 68 30 84l26-16" fill="var(--surface)"/>
+              <g stroke="var(--accent-2)" stroke-width="5" stroke-linecap="round"><path d="M42 40v10M54 32v26M66 36v18M78 28v34M90 38v14"/></g>
+              <circle cx="126" cy="26" r="16" fill="url(#gGreen)"/><rect x="122" y="17" width="8" height="13" rx="4" fill="#fff"/><path d="M118 27a8 8 0 0 0 16 0" stroke="#fff" stroke-width="2" fill="none"/>
+            </svg>
+          </div>
+          <h3>Describe it</h3><p>Talk or type: model, storage, age, scratches. You can fix anything I mishear.</p></div>
+        <div class="card how-card"><span class="n">02</span>
+          <div class="art" style="background:var(--violet-soft)">
+            <svg width="150" height="100" viewBox="0 0 150 100" aria-hidden="true">
+              <g><rect x="16" y="14" width="118" height="20" rx="8" fill="var(--surface)"/><rect x="22" y="20" width="70" height="8" rx="4" fill="url(#gViolet)"/></g>
+              <g><rect x="16" y="40" width="118" height="20" rx="8" fill="var(--surface)"/><rect x="22" y="46" width="100" height="8" rx="4" fill="url(#gGreen)"/></g>
+              <g><rect x="16" y="66" width="118" height="20" rx="8" fill="var(--surface)"/><rect x="22" y="72" width="54" height="8" rx="4" fill="#c9c3e8"/></g>
+              <use href="#spark" x="124" y="30" width="18" height="18" fill="var(--sun)"/>
+            </svg>
+          </div>
+          <h3>Compare live</h3><p>Nine buyback sites are checked at once. Their offers appear one by one, adjusted for your phone's condition.</p></div>
+        <div class="card how-card"><span class="n">03</span>
+          <div class="art" style="background:var(--sun-soft)">
+            <svg width="150" height="100" viewBox="0 0 150 100" aria-hidden="true">
+              <rect x="14" y="36" width="78" height="42" rx="8" fill="var(--surface)"/><path d="M92 46h22l14 16v16H92z" fill="var(--surface)"/>
+              <rect x="98" y="50" width="14" height="10" rx="2" fill="var(--sun-soft)"/>
+              <circle cx="38" cy="80" r="9" fill="var(--ink)"/><circle cx="110" cy="80" r="9" fill="var(--ink)"/>
+              <circle cx="38" cy="80" r="3.5" fill="var(--surface)"/><circle cx="110" cy="80" r="3.5" fill="var(--surface)"/>
+              <use href="#coin" x="36" y="6" width="30" height="30"/><use href="#coin" x="62" y="16" width="22" height="22"/>
+            </svg>
+          </div>
+          <h3>Book the best one</h3><p>Open the winner's page, confirm the exact quote and book a free doorstep pickup.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2 · details ================= -->
+<section class="view hidden" id="formView">
+  <div class="wrap">
+    <div class="page-head">
+      <div>
+        <span class="eyebrow">Step 2 of 3</span>
+        <h2>Is this your phone?</h2>
+        <p id="parseSrc">Fix anything I got wrong. Every detail changes the price.</p>
+      </div>
+    </div>
+    <div class="details">
+      <div class="card form">
+        <div class="group">
+          <div class="group-title"><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span>Device</div>
+          <div class="row2">
+            <label><span class="field-lbl">Brand</span>
+              <select class="input" id="brand">
+                <option value="apple">Apple</option><option value="samsung">Samsung</option><option value="oneplus">OnePlus</option>
+                <option value="google">Google</option><option value="xiaomi">Xiaomi / Redmi / Poco</option><option value="realme">Realme</option>
+                <option value="vivo">Vivo</option><option value="oppo">Oppo</option><option value="motorola">Motorola</option>
+                <option value="nothing">Nothing</option><option value="iqoo">iQOO</option>
+              </select></label>
+            <label><span class="field-lbl">Model</span><input class="input" id="model" placeholder="iPhone 13" autocomplete="off"></label>
+          </div>
+          <span class="field-lbl" style="margin-top:14px">Storage</span>
+          <div class="seg scroll" id="storageSeg">
+            <button data-v="64">64 GB</button><button data-v="128">128 GB</button><button data-v="256">256 GB</button>
+            <button data-v="512">512 GB</button><button data-v="1024">1 TB</button>
+            <input class="input" id="storage_gb" type="number" min="8" step="1" placeholder="Other" aria-label="Storage in GB">
+          </div>
+        </div>
+
+        <div class="group">
+          <div class="group-title"><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Age</div>
+          <div class="seg" data-for="age">
+            <button data-v="lt3m">Under 3 months</button><button data-v="3to6m">3–6 months</button>
+            <button data-v="6to11m">6–11 months</button><button data-v="gt11m">Over 11 months</button>
+          </div>
+        </div>
+
+        <div class="group">
+          <div class="group-title"><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3 4 7v6c0 4.5 3.4 7.6 8 8 4.6-.4 8-3.5 8-8V7z"/></svg></span>Body <small>back and sides</small></div>
+          <div class="seg cards" data-for="body">
+            <button data-v="flawless"><svg viewBox="0 0 60 34"><rect x="18" y="2" width="24" height="30" rx="6" fill="var(--surface-3)"/></svg>Flawless<small>No marks at all</small></button>
+            <button data-v="minor"><svg viewBox="0 0 60 34"><rect x="18" y="2" width="24" height="30" rx="6" fill="var(--surface-3)"/><path d="M24 10l5-3" stroke="currentColor" stroke-width="1.4" opacity=".6"/></svg>Minor marks<small>Hard to spot</small></button>
+            <button data-v="visible"><svg viewBox="0 0 60 34"><rect x="18" y="2" width="24" height="30" rx="6" fill="var(--surface-3)"/><path d="M23 9l8-5M27 22l9-6M22 27l5-3" stroke="currentColor" stroke-width="1.6" opacity=".7"/></svg>Scratched<small>Visible at a glance</small></button>
+            <button data-v="heavy"><svg viewBox="0 0 60 34"><rect x="18" y="2" width="24" height="30" rx="6" fill="var(--surface-3)"/><path d="M23 9l10-6M24 22l12-8M22 28l8-4" stroke="currentColor" stroke-width="1.8" opacity=".8"/><circle cx="40" cy="5" r="3" fill="var(--bg)"/><circle cx="19" cy="18" r="2.5" fill="var(--bg)"/></svg>Heavy wear<small>Dents or chips</small></button>
+          </div>
+        </div>
+
+        <div class="group">
+          <div class="group-title"><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M9 7l3 4-2 3 3 4"/></svg></span>Screen</div>
+          <div class="seg" data-for="screen">
+            <button data-v="flawless">Flawless</button><button data-v="minor_scratches">Minor scratches</button>
+            <button data-v="heavy_scratches">Heavy scratches</button><button data-v="cracked">Cracked</button>
+            <button data-v="spots_lines">Lines or spots</button><button data-v="not_working">Doesn't work</button>
+          </div>
+        </div>
+
+        <div class="group">
+          <div class="group-title"><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 8 12 3 3 8l9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8"/></svg></span>What you still have</div>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" id="has_box"><span class="box">✓</span>Box</label>
+            <label class="chip"><input type="checkbox" id="has_bill"><span class="box">✓</span>Bill / invoice</label>
+            <label class="chip"><input type="checkbox" id="has_charger"><span class="box">✓</span>Charger / cable</label>
+          </div>
+          <div id="batteryField" style="margin-top:16px">
+            <label class="field-lbl" for="battery_health">Battery health % <span style="font-weight:500">(iPhone: Settings → Battery)</span></label>
+            <input class="input" style="width:140px" id="battery_health" type="number" min="40" max="100" placeholder="e.g. 86">
+          </div>
+        </div>
+
+        <div class="group">
+          <details class="faults" id="faultBox">
+            <summary><span class="ic" style="width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--bad-soft);color:var(--bad)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></span>
+              Anything not working? <span class="count hidden" id="faultCount"></span>
+              <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <div class="chips" id="faults">
+              <label class="chip bad"><input type="checkbox" id="powers_off"><span class="box">✓</span>Doesn't turn on</label>
+              <label class="chip bad"><input type="checkbox" id="screen_replaced"><span class="box">✓</span>Screen replaced</label>
+            </div>
+          </details>
+        </div>
+
+        <div class="form-foot desk">
+          <button class="btn accent" id="compareBtn">Compare <span class="n-sites">9</span> sites <span class="arrow">→</span></button>
+          <button class="btn text" id="backBtn">← Back</button>
+        </div>
+      </div>
+
+      <!-- live phone preview -->
+      <aside class="card preview" aria-label="Condition preview">
+        <div class="phone-wrap">
+          <svg class="phone" id="phoneArt" viewBox="0 0 200 330" data-body="minor" data-screen="flawless">
+            <!-- body -->
+            <rect x="40" y="10" width="120" height="240" rx="24" fill="url(#gPhone)"/>
+            <rect x="36" y="64" width="4" height="26" rx="2" fill="#2b2f2c"/><rect x="160" y="80" width="4" height="40" rx="2" fill="#2b2f2c"/>
+            <!-- screen -->
+            <rect x="47" y="17" width="106" height="226" rx="18" fill="url(#gScreen)"/>
+            <rect x="82" y="25" width="36" height="10" rx="5" fill="#121412"/>
+            <g class="lock">
+              <text x="100" y="78" text-anchor="middle" font-size="26" font-weight="800" fill="var(--ink)" opacity=".85" font-family="Plus Jakarta Sans, sans-serif">9:41</text>
+              <text id="artModel" x="100" y="98" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--ink)" opacity=".6" font-family="Plus Jakarta Sans, sans-serif">Your phone</text>
+              <rect x="60" y="176" width="80" height="44" rx="12" fill="#fff" opacity=".65"/>
+              <text id="artStorage" x="100" y="203" text-anchor="middle" font-size="13" font-weight="800" fill="#121412" font-family="Plus Jakarta Sans, sans-serif">— GB</text>
+            </g>
+            <!-- screen damage -->
+            <g class="layer s-minor" stroke="#fff" stroke-width="1" opacity="0"><path d="M62 120l22-14M118 150l18-10"/></g>
+            <g class="layer s-heavy" stroke="#fff" stroke-width="1.4"><path d="M58 140l40-26M100 170l40-24M70 210l30-18M110 60l26-14"/></g>
+            <g class="layer s-crack" stroke="#fff" stroke-width="1.6" fill="none" stroke-linejoin="round"><path d="M120 120 98 96 72 104M120 120l26-18M120 120l8 40-14 30M120 120 92 150 60 156M98 96 88 66M120 120l30 24"/><circle cx="120" cy="120" r="5" fill="#fff"/></g>
+            <g class="layer s-lines"><rect x="76" y="17" width="3" height="226" fill="#f04438"/><rect x="112" y="17" width="2" height="226" fill="#7c5cff"/><rect x="118" y="17" width="4" height="226" fill="#12b76a"/><circle cx="70" cy="150" r="9" fill="var(--ink)" opacity=".6"/></g>
+            <rect class="layer s-dead" x="47" y="17" width="106" height="226" rx="18" fill="#0b0c0b"/>
+            <!-- body wear -->
+            <g class="layer b-minor" stroke="#9aa09a" stroke-width="1.2"><path d="M42 40l5-3"/></g>
+            <g class="layer b-visible" stroke="#9aa09a" stroke-width="1.5"><path d="M156 30l3-4M42 200l5 4M155 220l4 3"/></g>
+            <g class="layer b-heavy" fill="var(--bg)"><circle cx="158" cy="18" r="5"/><circle cx="42" cy="236" r="4"/><circle cx="158" cy="160" r="3"/></g>
+            <!-- faults badge -->
+            <g class="layer f-badge"><circle cx="160" cy="14" r="13" fill="#f04438"/><text id="artFaults" x="160" y="19" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" font-family="Plus Jakarta Sans, sans-serif">!</text></g>
+            <!-- accessories -->
+            <g class="acc a-box" transform="translate(30 270)"><rect width="40" height="34" rx="8" fill="url(#gViolet)"/><path d="M0 12h40M20 0v12" stroke="#fff" stroke-opacity=".6" stroke-width="2"/><text x="20" y="54" text-anchor="middle" font-size="10" font-weight="700" fill="var(--muted)" font-family="Plus Jakarta Sans, sans-serif">Box</text></g>
+            <g class="acc a-bill" transform="translate(80 268)"><path d="M2 2h36v36l-6-4-6 4-6-4-6 4-6-4-6 4z" fill="url(#gGold)"/><path d="M10 12h20M10 20h14" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><text x="20" y="56" text-anchor="middle" font-size="10" font-weight="700" fill="var(--muted)" font-family="Plus Jakarta Sans, sans-serif">Bill</text></g>
+            <g class="acc a-charger" transform="translate(130 270)"><rect x="6" y="0" width="28" height="22" rx="6" fill="url(#gGreen)"/><path d="M14 0v-6M26 0v-6" stroke="var(--muted)" stroke-width="3" stroke-linecap="round"/><path d="M20 22c0 8 -8 6 -8 12" stroke="var(--muted)" stroke-width="2.5" fill="none"/><text x="20" y="54" text-anchor="middle" font-size="10" font-weight="700" fill="var(--muted)" font-family="Plus Jakarta Sans, sans-serif">Charger</text></g>
+          </svg>
+        </div>
+        <div>
+          <div class="grade-row"><span class="eyebrow">Cosmetic grade</span><span class="grade-badge" id="gradePill">Superb</span></div>
+          <div class="meter" id="meter"><i></i><i></i><i></i><i></i></div>
+          <div class="mini" id="mini"></div>
+          <ul class="summary" id="summary"></ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= loading ================= -->
+<section class="view hidden" id="loadingView">
+  <div class="wrap loading-wrap">
+    <div class="card scan-card">
+      <svg viewBox="0 0 220 220" aria-hidden="true">
+        <circle cx="110" cy="110" r="96" fill="var(--surface)" stroke="var(--line)"/>
+        <circle cx="110" cy="110" r="80" fill="none" stroke="var(--accent-line)" stroke-dasharray="3 7" class="spin-slow"/>
+        <rect x="70" y="40" width="80" height="140" rx="18" fill="url(#gPhone)"/>
+        <rect x="76" y="46" width="68" height="128" rx="13" fill="url(#gScreen)"/>
+        <rect x="76" y="46" width="68" height="8" rx="4" fill="#12b76a" opacity=".85" class="scan-line"/>
+        <g class="float"><circle cx="160" cy="70" r="22" fill="var(--surface)" stroke="var(--line)"/><circle cx="160" cy="70" r="11" fill="none" stroke="var(--ink)" stroke-width="3.5"/><path d="m168 78 8 8" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/></g>
+        <use href="#coin" x="38" y="130" width="38" height="38" class="float d2"/>
+        <use href="#spark" x="44" y="54" width="16" height="16" fill="var(--violet)" class="float d3"/>
+      </svg>
+      <h2>Finding your best price</h2>
+      <p id="loadingSub">Checking buyback sites in the background.</p>
+      <div class="progress"><i id="bar"></i></div>
+      <div class="big-timer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="timer">0s</span> · <span id="doneCount">0</span> of <span id="totalCount">9</span> done</div>
+    </div>
+    <div class="card site-list" id="loadRows"></div>
+  </div>
+</section>
+
+<!-- ================= 3 · results ================= -->
+<section class="view hidden" id="resultsView">
+  <div class="wrap results">
+    <div class="win" id="rec"></div>
+    <div class="stats" id="stats"></div>
+    <div class="list-head">
+      <h3>All offers</h3>
+      <span class="legend"><span><span class="tag exact">EXACT</span> priced for your condition</span><span><span class="tag est">EST.</span> from public top price</span></span>
+    </div>
+    <div id="quotes"></div>
+    <details class="card failed hidden" id="failed"></details>
+    <div class="card foot">
+      <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="16" fill="var(--violet-soft)"/><circle cx="28" cy="28" r="13" fill="none" stroke="var(--violet)" stroke-width="3"/><path d="M28 22v1M28 27v8" stroke="var(--violet)" stroke-width="3.2" stroke-linecap="round"/></svg>
+      <div><b>How these numbers work</b>Most sites only show a best-condition "up to" price without a login. I adjust it for your condition (age, scratches, faults, box and bill), then take off a little per site for how often quotes drop at the doorstep. Confirm on the site before booking. I never log in, enter your number or submit anything.</div>
+    </div>
+  </div>
+</section>
+
+<!-- bottom action docks (phones/tablets; hidden ≥960px) -->
+<div class="dock" id="dock-describe">
+  <button class="btn ghost" data-action="manual">Use a form</button>
+  <button class="btn primary grow" data-action="parse"><span class="lbl">Check prices</span><span class="arrow">→</span></button>
+</div>
+<div class="dock hidden" id="dock-form">
+  <button class="btn ghost icon" data-action="back" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button>
+  <button class="btn accent grow" data-action="compare"><span class="lbl">Compare <span class="n-sites">9</span> sites</span><span class="arrow">→</span></button>
+</div>
+<div class="dock hidden" id="dock-results">
+  <button class="btn ghost icon" data-action="edit" aria-label="Edit details"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>
+  <a class="btn accent grow" id="dockCta" target="_blank" rel="noopener"><span class="lbl" id="dockCtaLbl">Open the best offer</span><span class="arrow">→</span></a>
+</div>
+
+<script>
+const FAULTS = {front_camera:"Front camera", back_camera:"Back camera", speaker:"Speaker", mic:"Mic",
+  charging_port:"Charging port", buttons:"Buttons", face_touch_id:"Face / Touch ID", wifi_bluetooth:"Wi-Fi / Bluetooth",
+  network:"Network / SIM", battery_issue:"Battery drains fast", overheating:"Overheating"};
+const AGE_TXT = {lt3m: "Under 3 months", "3to6m": "3–6 months", "6to11m": "6–11 months", gt11m: "Over 11 months"};
+const BODY_TXT = {flawless: "Flawless", minor: "Minor marks", visible: "Scratched", heavy: "Heavy wear"};
+const SCREEN_TXT = {flawless: "Flawless", minor_scratches: "Minor scratches", heavy_scratches: "Heavy scratches", cracked: "Cracked", spots_lines: "Lines or spots", not_working: "Doesn't work"};
+// initials badges, not the sites' logos
+const SITE_COLOR = {cashify: "#12b76a", cashkr: "#2e90fa", instacash: "#f79009", ovantica: "#7c5cff", mobilegoo: "#ee46bc",
+  recycledevice: "#15b79e", xtracover: "#f04438", budli: "#6172f3", sahivalue: "#0a8f6a"};
+const $ = id => document.getElementById(id);
+const inr = n => "₹" + Number(n).toLocaleString("en-IN");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const initials = l => l.replace(/[^A-Za-z]/g, "").slice(0, 2).replace(/^(.)(.)$/, (m, a, b) => a.toUpperCase() + b.toLowerCase());
+const avatar = (s, cls = "") => `<span class="avatar ${cls}" style="background:${SITE_COLOR[s.site] || "#667085"}">${esc(initials(s.label))}</span>`;
+let SITES = [];
+
+fetch("/api/sites").then(r => r.json()).then(s => {
+  SITES = s;
+  for (const id of ["siteCount", "totalCount"]) $(id).textContent = s.length;
+  document.querySelectorAll(".n-sites").forEach(e => e.textContent = s.length);
+  const chips = s.map(x => `<span class="site-chip">${avatar(x)}${esc(x.label)}</span>`).join("");
+  $("marquee").innerHTML = chips + chips;
+});
+$("faults").insertAdjacentHTML("beforeend", Object.entries(FAULTS).map(([k, v]) =>
+  `<label class="chip bad"><input type="checkbox" data-fault="${k}"><span class="box">✓</span>${v}</label>`).join(""));
+
+const VIEWS = ["describeView", "formView", "loadingView", "resultsView"];
+const DOCKS = {describeView: "dock-describe", formView: "dock-form", resultsView: "dock-results"};
+function go(view) {
+  VIEWS.forEach(v => $(v).classList.toggle("hidden", v !== view));
+  Object.entries(DOCKS).forEach(([v, d]) => $(d).classList.toggle("hidden", v !== view || (v === "resultsView" && !$("dockCta").href)));
+  document.body.classList.toggle("no-dock", !DOCKS[view] || $(DOCKS[view]).classList.contains("hidden"));
+  const n = {describeView: 1, formView: 2, loadingView: 3, resultsView: 3}[view];
+  ["s1", "s2", "s3"].forEach((id, i) => { $(id).classList.toggle("on", i === n - 1); $(id).classList.toggle("done", i < n - 1); });
+  $(view).style.animation = "none"; $(view).offsetHeight; $(view).style.animation = "";
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+$("home").onclick = () => go("describeView");
+
+// ---------- segmented controls
+const segState = {age: "gt11m", body: "minor", screen: "flawless"};
+let storage = null;
+const PRESETS = ["64", "128", "256", "512", "1024"];
+function setStorage(v) {
+  storage = v === "" || v == null ? null : Number(v);
+  $("storage_gb").value = storage && !PRESETS.includes(String(storage)) ? storage : "";
+}
+document.querySelectorAll(".seg[data-for]").forEach(seg => seg.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  segState[seg.dataset.for] = b.dataset.v; paint(); update();
+}));
+$("storageSeg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; setStorage(b.dataset.v); paint(); update(); });
+$("storage_gb").addEventListener("input", () => { storage = $("storage_gb").value === "" ? null : Number($("storage_gb").value); paint(); update(); });
+function paint() {
+  document.querySelectorAll(".seg[data-for]").forEach(seg =>
+    seg.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === segState[seg.dataset.for])));
+  $("storageSeg").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", storage != null && b.dataset.v === String(storage)));
+}
+
+// ---------- voice
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let recog = null, listening = false, base = "";
+const idleHint = "Tap the mic and talk, or type";
+if (!SR) { $("micHint").textContent = "Voice needs Chrome. Typing works too"; $("mic").disabled = true; }
+else {
+  recog = new SR(); recog.lang = "en-IN"; recog.continuous = true; recog.interimResults = true;
+  recog.onresult = e => {
+    let fin = "", interim = "";
+    for (let i = e.resultIndex; i < e.results.length; i++)
+      (e.results[i].isFinal ? (fin += e.results[i][0].transcript) : (interim += e.results[i][0].transcript));
+    if (fin) base = (base + " " + fin).trim();
+    $("text").value = (base + " " + interim).trim();
+  };
+  recog.onend = () => { if (listening) { stopMic(); if ($("text").value.trim()) parse(); } };
+  recog.onerror = e => { stopMic(); $("micHint").textContent = "Mic error: " + e.error + ". Check mic permission"; };
+}
+function stopMic() { listening = false; $("mic").classList.remove("on"); $("mic").setAttribute("aria-label", "Start voice input"); $("micHint").textContent = idleHint; }
+$("mic").onclick = () => {
+  if (!recog) return;
+  if (listening) { recog.stop(); return; }
+  base = $("text").value.trim(); listening = true; $("mic").classList.add("on"); $("mic").setAttribute("aria-label", "Stop voice input");
+  $("micHint").textContent = "Listening… tap again when done"; recog.start();
+};
+document.querySelectorAll("[data-ex]").forEach(b => b.onclick = () => { $("text").value = b.dataset.ex; $("text").focus(); });
+$("text").addEventListener("keydown", e => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) parse(); });
+
+// ---------- parse
+async function parse() {
+  const text = $("text").value.trim();
+  if (!text) { $("text").focus(); $("micHint").textContent = "Describe your phone first, or use the form"; return; }
+  const pbs = [$("parseBtn"), ...document.querySelectorAll('[data-action="parse"]')];
+  pbs.forEach(b => { b.disabled = true; b.dataset.html = b.innerHTML; b.innerHTML = "Reading…"; });
+  try {
+    const r = await fetch("/api/parse", {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify({text})}).then(r => r.json());
+    fill(r.condition);
+    $("parseSrc").textContent = "Here's what I understood" + (r.source === "llm" ? " (via Claude)" : "") + ". Fix anything that's off: every detail changes the price.";
+    go("formView"); update();
+  } finally { pbs.forEach(b => { b.disabled = false; b.innerHTML = b.dataset.html; }); }
+}
+$("parseBtn").onclick = parse;
+function manual() { fill({}); $("parseSrc").textContent = "Every detail changes the price."; go("formView"); update(); setTimeout(() => $("model").focus(), 400); }
+$("manualBtn").onclick = manual;
+$("backBtn").onclick = () => go("describeView");
+
+function fill(c) {
+  $("brand").value = c.brand || "apple"; $("model").value = c.model || "";
+  setStorage(c.storage_gb); $("battery_health").value = c.battery_health ?? "";
+  segState.age = c.age || "gt11m"; segState.body = c.body || "minor"; segState.screen = c.screen || "flawless";
+  for (const k of ["screen_replaced", "has_box", "has_bill", "has_charger"]) $(k).checked = !!c[k];
+  $("powers_off").checked = c.powers_on === false;
+  document.querySelectorAll("[data-fault]").forEach(x => x.checked = (c.faults || []).includes(x.dataset.fault));
+  window._transcript = c.transcript || $("text").value.trim();
+  $("faultBox").open = !!(c.faults?.length || c.screen_replaced || c.powers_on === false);
+  paint();
+}
+function read() {
+  const n = id => $(id).value === "" ? null : Number($(id).value);
+  return { brand: $("brand").value, model: $("model").value.trim(), storage_gb: storage,
+    age: segState.age, body: segState.body, screen: segState.screen, battery_health: n("battery_health"),
+    screen_replaced: $("screen_replaced").checked, powers_on: !$("powers_off").checked,
+    has_box: $("has_box").checked, has_bill: $("has_bill").checked, has_charger: $("has_charger").checked,
+    faults: [...document.querySelectorAll("[data-fault]:checked")].map(x => x.dataset.fault), transcript: window._transcript || "" };
+}
+function update() {
+  const c = read(), B = ["flawless", "minor", "visible", "heavy"];
+  const w = Math.max(B.indexOf(c.body), ({minor_scratches: 1, heavy_scratches: 3})[c.screen] || 0);
+  let gi = w; if (gi === 0 && c.age === "gt11m") gi = 1;
+  $("gradePill").textContent = ["Like new", "Superb", "Very good", "Good"][gi];
+  [...$("meter").children].forEach((m, i) => m.classList.toggle("on", i < 4 - gi));
+  $("batteryField").classList.toggle("hidden", c.brand !== "apple");
+  const nf = c.faults.length + (c.screen_replaced ? 1 : 0) + (c.powers_on ? 0 : 1);
+  $("faultCount").textContent = nf + " selected"; $("faultCount").classList.toggle("hidden", !nf);
+  // live illustration
+  const art = $("phoneArt"); const d = art.dataset;
+  d.body = c.body; d.screen = c.screen; d.off = c.powers_on ? "0" : "1"; d.faults = nf ? "1" : "0";
+  d.box = c.has_box ? "1" : "0"; d.bill = c.has_bill ? "1" : "0"; d.charger = c.has_charger ? "1" : "0";
+  $("artModel").textContent = (c.model || "Your phone").slice(0, 22);
+  $("artStorage").textContent = storage ? (storage >= 1024 ? storage / 1024 + " TB" : storage + " GB") : "— GB";
+  $("artFaults").textContent = nf > 9 ? "9+" : nf;
+  const rows = [["Age", AGE_TXT[c.age]], ["Body", BODY_TXT[c.body]], ["Screen", SCREEN_TXT[c.screen]],
+    ["Extras", [c.has_box && "Box", c.has_bill && "Bill", c.has_charger && "Charger"].filter(Boolean).join(", ") || "None"],
+    ["Issues", nf ? nf + " reported" : "None"]];
+  if (c.brand === "apple" && c.battery_health) rows.splice(3, 0, ["Battery", c.battery_health + "%"]);
+  $("mini").textContent = [AGE_TXT[c.age], BODY_TXT[c.body], SCREEN_TXT[c.screen] + " screen", nf ? nf + " issue" + (nf > 1 ? "s" : "") : ""].filter(Boolean).join(" · ");
+  $("summary").innerHTML = rows.map(([k, v]) => `<li><span>${k}</span><span>${esc(v)}</span></li>`).join("");
+}
+$("formView").addEventListener("change", update);
+$("formView").addEventListener("input", update);
+
+// ---------- compare (NDJSON stream: one line per site, then 'done')
+let tick;
+async function compare() {
+  const c = read();
+  if (!c.model) { $("model").focus(); $("model").placeholder = "Add the model, e.g. iPhone 13"; return; }
+  go("loadingView");
+  $("loadingSub").textContent = `Checking ${SITES.length} buyback sites for your ${c.model}${storage ? " " + $("artStorage").textContent : ""}.`;
+  $("loadRows").innerHTML = SITES.map(s => `<div class="site-row" id="row-${s.site}">${avatar(s)}
+    <span class="nm">${esc(s.label)}<small>checking…</small></span><span class="st"><span class="skeleton"></span></span></div>`).join("");
+  $("bar").style.width = "3%"; $("doneCount").textContent = "0";
+  const t0 = Date.now(); $("timer").textContent = "0s";
+  tick = setInterval(() => $("timer").textContent = Math.round((Date.now() - t0) / 1000) + "s", 500);
+  document.querySelectorAll("#loadingView .err").forEach(e => e.remove());
+  let done = 0;
+  try {
+    const resp = await fetch("/api/compare/stream", {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify(c)});
+    if ((resp.headers.get("content-type") || "").includes("application/json")) throw new Error((await resp.json()).error || "Something went wrong");
+    const reader = resp.body.getReader(), dec = new TextDecoder(); let buf = "", final = null;
+    while (true) {
+      const {value, done: end} = await reader.read(); if (end) break;
+      buf += dec.decode(value, {stream: true});
+      let i; while ((i = buf.indexOf("\n")) >= 0) {
+        const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1); if (!line) continue;
+        const ev = JSON.parse(line);
+        if (ev.type === "site") {
+          done++; $("doneCount").textContent = done; $("bar").style.width = Math.max(3, done / SITES.length * 100) + "%";
+          const q = ev.result, row = $("row-" + q.site); if (!row) continue;
+          const v = q.kind === "exact" ? q.price : q.estimate;
+          row.classList.add(q.ok ? "done-ok" : "done-fail");
+          row.querySelector("small").textContent = q.ok ? (q.kind === "exact" ? "exact quote" : "estimated from " + inr(q.price)) : "no price";
+          row.querySelector(".st").innerHTML = q.ok ? inr(v) : "—";
+        } else if (ev.type === "done") final = ev;
+      }
+    }
+    if (!final) throw new Error("The comparison stopped early. Try again.");
+    setTimeout(() => render(final), 450);
+  } catch (e) {
+    $("loadRows").insertAdjacentHTML("afterend", `<p class="err">${esc(e.message)} <button class="btn text" onclick="go('formView')">← Back to details</button></p>`);
+  } finally { clearInterval(tick); }
+}
+$("compareBtn").onclick = compare;
+const ACTIONS = {parse, manual, compare, back: () => go("describeView"), edit: () => go("formView")};
+document.querySelectorAll("[data-action]").forEach(b => b.addEventListener("click", () => ACTIONS[b.dataset.action]()));
+
+function countUp(el, to) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = inr(to); return; }
+  const t0 = performance.now(), dur = 900;
+  const stepFn = t => { const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+    el.textContent = inr(Math.round(to * e / 10) * 10); if (p < 1) requestAnimationFrame(stepFn); else el.textContent = inr(to); };
+  requestAnimationFrame(stepFn);
+}
+
+function render(r) {
+  const rec = r.recommendation, ok = r.quotes.filter(q => q.expected), failed = r.quotes.filter(q => !q.expected);
+  const editBtn = `<button class="btn ghost" id="editBtn">Edit details</button>`;
+  if (rec) {
+    const top = ok[0], estimate = top.kind !== "exact";
+    $("rec").className = "win";
+    $("rec").innerHTML = `<div class="text-col">
+        <span class="eyebrow">Best offer for your ${esc(r.device)}</span>
+        <div class="who">${avatar(top, "lg")}${esc(rec.label)}</div>
+        <div class="amount"><span id="winAmt">${inr(rec.expected)}</span><small>likely in hand</small></div>
+        <p>${esc(rec.text)}</p>
+        <div class="actions">
+          ${rec.url ? `<a class="btn primary" href="${esc(rec.url)}" target="_blank" rel="noopener">${estimate ? "Get the exact quote" : "Open"} on ${esc(rec.label)} <span class="arrow">→</span></a>` : ""}
+          ${editBtn}
+        </div>
+      </div>
+      <svg class="trophy" viewBox="0 0 260 240" aria-hidden="true">
+        <circle cx="130" cy="120" r="100" fill="#fff" opacity=".12"/>
+        <path d="M86 52h88v40c0 28-20 48-44 48s-44-20-44-48z" fill="url(#gGold)"/>
+        <path d="M86 62H62c0 26 14 38 30 40M174 62h24c0 26-14 38-30 40" fill="none" stroke="#ffd166" stroke-width="8" stroke-linecap="round"/>
+        <rect x="116" y="138" width="28" height="26" fill="#f79009"/><rect x="92" y="162" width="76" height="20" rx="6" fill="#fff"/>
+        <text x="130" y="104" text-anchor="middle" font-size="34" font-weight="800" fill="#7a3e00" font-family="Plus Jakarta Sans, sans-serif">1</text>
+        <use href="#coin" x="182" y="150" width="46" height="46" class="float"/><use href="#coin" x="34" y="160" width="34" height="34" class="float d2"/>
+        <use href="#spark" x="200" y="34" width="22" height="22" fill="#fff" class="float d3"/><use href="#spark" x="40" y="40" width="16" height="16" fill="#fff" class="float"/>
+      </svg>`;
+    countUp($("winAmt"), rec.expected);
+    if (rec.url) { $("dockCta").href = rec.url; $("dockCtaLbl").textContent = "Open " + rec.label; }
+    else $("dockCta").removeAttribute("href");
+    const vals = ok.map(q => q.expected), lo = Math.min(...vals), exactN = ok.filter(q => q.kind === "exact").length;
+    $("stats").innerHTML = `
+      <div class="card stat"><div class="k">Sites priced</div><div class="v">${ok.length}<small> / ${r.quotes.length}</small></div></div>
+      <div class="card stat"><div class="k">Lowest</div><div class="v">${inr(lo)}</div></div>
+      <div class="card stat"><div class="k">Best vs lowest</div><div class="v">+${inr(vals[0] - lo)}</div></div>`;
+  } else {
+    $("dockCta").removeAttribute("href");
+    $("rec").className = "win empty";
+    $("rec").innerHTML = `<div><span class="eyebrow">No prices came back</span>
+        <h2 style="font-size:28px;letter-spacing:-0.03em;margin:8px 0">None of the sites could price this one</h2>
+        <p>Check the model name (e.g. "Galaxy S23", not "S23 phone") and try again. Each site's reason is below.</p>
+        <div class="actions" style="margin-top:18px">${editBtn.replace("ghost", "primary")}</div></div>
+      <svg class="trophy" viewBox="0 0 260 240" aria-hidden="true"><circle cx="130" cy="120" r="100" fill="var(--surface-2)"/>
+        <rect x="92" y="46" width="76" height="140" rx="18" fill="url(#gPhone)"/><rect x="99" y="53" width="62" height="126" rx="13" fill="url(#gScreen)"/>
+        <text x="130" y="132" text-anchor="middle" font-size="54" font-weight="800" fill="var(--ink)" opacity=".5" font-family="Plus Jakarta Sans, sans-serif">?</text></svg>`;
+    $("stats").innerHTML = "";
+  }
+  $("editBtn").onclick = () => go("formView");
+
+  const max = Math.max(...ok.map(q => q.expected), 1);
+  $("quotes").innerHTML = ok.map((q, i) => {
+    const exact = q.kind === "exact", val = exact ? q.price : q.estimate;
+    const notes = (q.notes || []).map(n => `<li>${esc(n)}</li>`).join("");
+    const math = exact
+      ? `<div class="math"><span class="step">Quote ${inr(q.price)}</span><span class="op">× site factor →</span><span class="step final">${inr(q.expected)}</span></div>`
+      : `<div class="math"><span class="step">Top price ${inr(q.price)}</span><span class="op">${q.factors?.length ? esc(q.factors.join(", ")) : "condition"} →</span>
+         <span class="step">${inr(val)}</span><span class="op">× site factor →</span><span class="step final">${inr(q.expected)}</span></div>`;
+    return `<details class="offer ${i === 0 ? "top" : ""}" style="animation-delay:${i * 60}ms" ${i === 0 ? "open" : ""}>
+      <summary>
+        <span class="rk">${i + 1}</span>${avatar(q, "lg")}
+        <span style="min-width:0"><span class="name">${esc(q.label)} ${i === 0 ? '<span class="tag best">BEST</span>' : ""}${exact ? '<span class="tag exact">EXACT</span>' : '<span class="tag est">EST.</span>'}</span>
+          <span class="track"><i data-w="${(q.expected / max * 100).toFixed(1)}"></i></span></span>
+        <span class="amt">${inr(q.expected)}<small>${exact ? "quote " + inr(val) : "up to " + inr(q.price)}</small></span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <div class="body">${math}<ul>${notes}</ul>
+        ${q.url ? `<a class="btn ghost" style="padding:10px 16px;font-size:14px" href="${esc(q.url)}" target="_blank" rel="noopener">Open ${esc(q.label)} <span class="arrow">→</span></a>` : ""}</div>
+    </details>`;
+  }).join("");
+  requestAnimationFrame(() => setTimeout(() => document.querySelectorAll(".track i").forEach(i => i.style.width = i.dataset.w + "%"), 60));
+
+  if (failed.length) {
+    $("failed").innerHTML = `<summary><span class="count">${failed.length}</span>Couldn't get a price from ${failed.length} site${failed.length > 1 ? "s" : ""}</summary>
+      <ul>${failed.map(q => `<li>${avatar(q)}<span><b>${esc(q.label)}</b> · ${esc(q.error || "unavailable")}</span></li>`).join("")}</ul>`;
+    $("failed").classList.remove("hidden");
+  } else $("failed").classList.add("hidden");
+  go("resultsView");
+}
+</script>
+</body>
+</html>

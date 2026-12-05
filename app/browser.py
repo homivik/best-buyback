@@ -1,0 +1,48 @@
+"""One shared headless browser. Uses your installed Google Chrome if present."""
+from __future__ import annotations
+
+import asyncio
+import os
+
+from playwright.async_api import Browser, async_playwright
+
+_pw = None
+_browser: Browser | None = None
+_lock: asyncio.Lock | None = None  # created lazily: on Python 3.9 a Lock binds to the loop current at creation
+
+UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
+      "(KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36")
+
+
+async def browser() -> Browser:
+    global _pw, _browser, _lock
+    if _lock is None:
+        _lock = asyncio.Lock()
+    async with _lock:
+        if _browser and _browser.is_connected():
+            return _browser
+        _pw = await async_playwright().start()
+        headless = os.environ.get("BBB_HEADFUL") != "1"
+        try:
+            _browser = await _pw.chromium.launch(channel="chrome", headless=headless)
+        except Exception:
+            _browser = await _pw.chromium.launch(headless=headless)
+        return _browser
+
+
+async def new_page():
+    b = await browser()
+    ctx = await b.new_context(user_agent=UA, locale="en-IN", viewport={"width": 1366, "height": 900},
+                              timezone_id="Asia/Kolkata")
+    page = await ctx.new_page()
+    page.set_default_timeout(20000)
+    return ctx, page
+
+
+async def close() -> None:
+    global _pw, _browser, _lock
+    if _browser:
+        await _browser.close()
+    if _pw:
+        await _pw.stop()
+    _pw = _browser = _lock = None
