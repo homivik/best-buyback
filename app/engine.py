@@ -22,6 +22,10 @@ def _key(mod, c: Condition) -> str:
     return base
 
 
+def _fail(mod, error: str) -> dict:
+    return {"site": mod.SITE, "label": mod.LABEL, "ok": False, "error": error, "notes": []}
+
+
 async def _run(mod, c: Condition) -> dict:
     key = _key(mod, c)
     hit = cache.get(key)
@@ -37,15 +41,20 @@ async def _run(mod, c: Condition) -> dict:
         _sem = asyncio.Semaphore(PARALLEL)
     async with _sem:
         t0 = time.time()
-        ctx, page = await browser.new_page()
+        ctx = None
         try:
+            ctx, page = await browser.new_page()
             r = await asyncio.wait_for(mod.fetch(page, c), timeout=TIMEOUT)
         except asyncio.TimeoutError:
-            r = {"site": mod.SITE, "label": mod.LABEL, "ok": False, "error": "timed out", "notes": []}
-        except Exception as e:  # keep one broken site from sinking the rest
-            r = {"site": mod.SITE, "label": mod.LABEL, "ok": False, "error": f"{type(e).__name__}: {e}"[:200], "notes": []}
+            r = _fail(mod, "timed out")
+        except Exception as e:  # keep one broken site (or a crashed browser) from sinking the rest
+            r = _fail(mod, f"{type(e).__name__}: {e}"[:200])
         finally:
-            await ctx.close()
+            if ctx is not None:
+                try:
+                    await ctx.close()
+                except Exception:
+                    pass
         r["seconds"] = round(time.time() - t0, 1)
     if r.get("ok"):
         cache.put(key, r)
@@ -65,7 +74,10 @@ async def compare_stream(c: Condition):
     results = []
     try:
         for fut in asyncio.as_completed(tasks):
-            r = await fut
+            try:
+                r = await fut
+            except Exception as e:  # never let one site end the stream without a summary
+                r = {"site": "?", "label": "?", "ok": False, "error": f"{type(e).__name__}: {e}"[:200], "notes": []}
             results.append(r)
             yield {"type": "site", "result": r}
     finally:

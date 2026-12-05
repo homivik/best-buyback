@@ -1087,11 +1087,16 @@ async function compare() {
   document.querySelectorAll("#loadingView .err").forEach(e => e.remove());
   let done = 0;
   try {
-    const resp = await fetch("/api/compare/stream", {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify(c)});
+    const LOST = "Lost contact with the price server partway through. If you restarted it or closed run.sh, start it again, then retry.";
+    let resp;
+    try { resp = await fetch("/api/compare/stream", {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify(c)}); }
+    catch { throw new Error("Can't reach the price server. Is run.sh running?"); }
     if ((resp.headers.get("content-type") || "").includes("application/json")) throw new Error((await resp.json()).error || "Something went wrong");
+    if (!resp.ok) throw new Error(`The price server hit an error (${resp.status}). Try again.`);
     const reader = resp.body.getReader(), dec = new TextDecoder(); let buf = "", final = null;
     while (true) {
-      const {value, done: end} = await reader.read(); if (end) break;
+      let chunk; try { chunk = await reader.read(); } catch { throw new Error(LOST); }
+      const {value, done: end} = chunk; if (end) break;
       buf += dec.decode(value, {stream: true});
       let i; while ((i = buf.indexOf("\n")) >= 0) {
         const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1); if (!line) continue;
@@ -1106,7 +1111,7 @@ async function compare() {
         } else if (ev.type === "done") final = ev;
       }
     }
-    if (!final) throw new Error("The comparison stopped early. Try again.");
+    if (!final) throw new Error(LOST);
     setTimeout(() => render(final), 450);
   } catch (e) {
     $("loadRows").insertAdjacentHTML("afterend", `<p class="err">${esc(e.message)} <button class="btn text" onclick="go('formView')">← Back to details</button></p>`);
