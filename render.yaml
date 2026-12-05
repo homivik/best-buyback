@@ -1,0 +1,13 @@
+# Render Blueprint: New > Blueprint, pick this repo.
+services:
+  - type: web
+    name: best-buyback
+    runtime: docker
+    plan: starter          # 512 MB; free also works but sleeps after 15 min idle
+    healthCheckPath: /api/sites
+    autoDeploy: true
+    envVars:
+      - key: BBB_PARALLEL  # browser tabs at once; keep low on 512 MB
+        value: "3"
+      - key: BBB_SITE_URL  # set to your domain once you have one
+        sync: false

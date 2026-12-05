@@ -4,6 +4,7 @@ from __future__ import annotations
 import asyncio
 import copy
 import json
+import os
 import time
 
 from . import browser, cache, pricing
@@ -11,7 +12,7 @@ from .condition import Condition
 from .fetchers import ALL
 
 TIMEOUT = 60
-PARALLEL = 5  # pages open at once; all nine at once makes slow sites time out
+PARALLEL = int(os.environ.get("BBB_PARALLEL", "5"))  # pages open at once; all nine makes slow sites time out
 _sem: asyncio.Semaphore | None = None
 
 

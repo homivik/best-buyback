@@ -23,10 +23,12 @@ async def browser() -> Browser:
             return _browser
         _pw = await async_playwright().start()
         headless = os.environ.get("BBB_HEADFUL") != "1"
+        # --disable-dev-shm-usage: containers give /dev/shm only 64 MB, which crashes Chrome tabs
+        args = ["--disable-dev-shm-usage"]
         try:
-            _browser = await _pw.chromium.launch(channel="chrome", headless=headless)
-        except Exception:
-            _browser = await _pw.chromium.launch(headless=headless)
+            _browser = await _pw.chromium.launch(channel="chrome", headless=headless, args=args)
+        except Exception:  # no Google Chrome (e.g. the Docker image): use Playwright's Chromium
+            _browser = await _pw.chromium.launch(headless=headless, args=args)
         return _browser
 
 

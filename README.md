@@ -47,7 +47,15 @@ Both are judgement calls you can tune.
 - It doesn't try to get around CAPTCHAs or bot blocks; if a site blocks it, that site shows "no quote" with the reason.
 - One visit per site per lookup (at most 5 sites at once), cached for 12 hours.
 
-## Deploying and search
+## Deploying (Render)
+
+The price checker drives a real browser, so it needs a host that can run Chromium. Vercel and other serverless hosts can't. The repo ships a `Dockerfile` (Microsoft's Playwright image) and a `render.yaml` blueprint:
+
+1. On render.com: **New → Blueprint**, connect this GitHub repo, apply.
+2. Leave `BBB_SITE_URL` empty until you have a domain; the app uses the address it's opened at.
+3. `BBB_PARALLEL` (default 5, set to 3 on Render) is how many browser tabs run at once. Lower it if the service runs out of memory.
+
+## Search engines
 
 Set `BBB_SITE_URL` to the public address (e.g. `BBB_SITE_URL=https://yourdomain.in ./run.sh`) so canonical, Open Graph, sitemap and robots URLs are absolute. Without it they're built from the request host.
 
