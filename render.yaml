@@ -3,7 +3,7 @@ services:
   - type: web
     name: best-buyback
     runtime: docker
-    plan: starter          # 512 MB; free also works but sleeps after 15 min idle
+    plan: free             # 512 MB, no card; sleeps after 15 min idle. Change to starter (~$7/mo) to keep it awake
     healthCheckPath: /api/sites
     autoDeploy: true
     envVars:
