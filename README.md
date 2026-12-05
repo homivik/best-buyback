@@ -53,7 +53,7 @@ The price checker drives a real browser, so it needs a host that can run Chromiu
 
 1. On render.com: **New → Blueprint**, connect this GitHub repo, apply.
 2. Leave `BBB_SITE_URL` empty until you have a domain; the app uses the address it's opened at.
-3. `BBB_PARALLEL` (default 5, set to 3 on Render) is how many browser tabs run at once. Lower it if the service runs out of memory.
+3. Tuning (set in `render.yaml`): `BBB_PARALLEL` browser tabs at once (default 5; 2 on Render's free plan), `BBB_PAGE_TIMEOUT_MS` per page step (default 20000) and `BBB_SITE_TIMEOUT` seconds per site (default 60). Images, fonts and video are skipped while reading prices (`BBB_LIGHT=0` turns that off).
 
 ## Search engines
 

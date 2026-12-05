@@ -32,12 +32,24 @@ async def browser() -> Browser:
         return _browser
 
 
+HEAVY = {"image", "media", "font"}
+
+
+async def _skip_heavy(route):
+    if route.request.resource_type in HEAVY:
+        await route.abort()
+    else:
+        await route.continue_()
+
+
 async def new_page():
     b = await browser()
     ctx = await b.new_context(user_agent=UA, locale="en-IN", viewport={"width": 1366, "height": 900},
                               timezone_id="Asia/Kolkata")
+    if os.environ.get("BBB_LIGHT", "1") == "1":  # skip what we never read: faster on small servers
+        await ctx.route("**/*", _skip_heavy)
     page = await ctx.new_page()
-    page.set_default_timeout(20000)
+    page.set_default_timeout(int(os.environ.get("BBB_PAGE_TIMEOUT_MS", "20000")))
     return ctx, page
 
 

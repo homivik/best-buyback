@@ -11,7 +11,7 @@ from . import browser, cache, pricing
 from .condition import Condition
 from .fetchers import ALL
 
-TIMEOUT = 60
+TIMEOUT = int(os.environ.get("BBB_SITE_TIMEOUT", "60"))  # seconds per site
 PARALLEL = int(os.environ.get("BBB_PARALLEL", "5"))  # pages open at once; all nine makes slow sites time out
 _sem: asyncio.Semaphore | None = None
 

@@ -29,7 +29,14 @@ async def anchors(page, href_contains: str) -> list[dict]:
 
 
 async def body_text(page) -> str:
-    return await page.evaluate("document.body.innerText")
+    # a click may have started a navigation: wait for the new page instead of reading an empty one
+    for _ in range(3):
+        try:
+            await page.wait_for_load_state("domcontentloaded")
+            return await page.evaluate("document.body ? document.body.innerText : ''") or ""
+        except Exception:  # context destroyed mid-navigation
+            await page.wait_for_timeout(1000)
+    return ""
 
 
 def result(site: str, label: str, **kw) -> dict:

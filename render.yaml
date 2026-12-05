@@ -3,11 +3,16 @@ services:
   - type: web
     name: best-buyback
     runtime: docker
-    plan: free             # 512 MB, no card; sleeps after 15 min idle. Change to starter (~$7/mo) to keep it awake
+    region: singapore      # closest Render region to the Indian buyback sites
+    plan: free             # 512 MB, 0.1 CPU, no card; sleeps after 15 min idle. starter (~$7/mo) is faster and stays awake
     healthCheckPath: /api/sites
     autoDeploy: true
     envVars:
-      - key: BBB_PARALLEL  # browser tabs at once; keep low on 512 MB
-        value: "3"
-      - key: BBB_SITE_URL  # set to your domain once you have one
+      - key: BBB_PARALLEL         # browser tabs at once; the free plan's CPU handles 2
+        value: "2"
+      - key: BBB_PAGE_TIMEOUT_MS  # slower CPU needs longer page loads
+        value: "45000"
+      - key: BBB_SITE_TIMEOUT     # seconds per site
+        value: "120"
+      - key: BBB_SITE_URL         # set to your domain once you have one
         sync: false
