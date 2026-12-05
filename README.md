@@ -47,6 +47,12 @@ Both are judgement calls you can tune.
 - It doesn't try to get around CAPTCHAs or bot blocks; if a site blocks it, that site shows "no quote" with the reason.
 - One visit per site per lookup (at most 5 sites at once), cached for 12 hours.
 
+## Deploying and search
+
+Set `BBB_SITE_URL` to the public address (e.g. `BBB_SITE_URL=https://yourdomain.in ./run.sh`) so canonical, Open Graph, sitemap and robots URLs are absolute. Without it they're built from the request host.
+
+Crawler-facing routes: `/robots.txt` (search engines and AI assistants allowed, `/api/` disallowed), `/sitemap.xml`, `/llms.txt` (plain summary for AI assistants), `/site.webmanifest`, `/og.png`. The page carries JSON-LD (WebSite, WebApplication with Bengaluru `areaServed`, HowTo, FAQPage) and a visible FAQ that matches it. API responses send `X-Robots-Tag: noindex`.
+
 ## Files
 
 ```
@@ -54,7 +60,7 @@ app/condition.py   voice text → structured condition (rules, or Claude if API 
 app/matching.py    model-name matching across sites' naming styles
 app/pricing.py     estimates, reliability, ranking, recommendation text
 app/fetchers/      one file per site
-app/server.py      FastAPI: /api/parse, /api/compare, /api/compare/stream (NDJSON), serves static/index.html
+app/server.py      FastAPI: /api/parse, /api/compare, /api/compare/stream (NDJSON), serves static/index.html, robots/sitemap/llms.txt
 static/index.html  the UI: describe → check details → live comparison
 ```
 
